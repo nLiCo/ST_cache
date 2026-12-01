@@ -174,7 +174,8 @@ body[data-screen="map"] #map { display: block; }
 body[data-screen="photos"] #photos,
 body[data-screen="place"] #photos { display: block; }
 #detail { display: none; }
-body[data-screen="place"] #grid { display: none; }
+body[data-screen="place"] #grid,
+body[data-screen="place"] #grid-filter { display: none; }
 body[data-screen="place"] #detail { display: flex; }
 
 #map, #photos {
@@ -218,6 +219,19 @@ body[data-screen="place"] #detail { display: flex; }
 #menu { display: none; }
 
 /* 사진 격자 */
+#grid-filter { display: flex; gap: 8px; padding: 12px 8px 0; }
+#grid-filter button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+#grid-filter button[aria-pressed="true"] { border-color: var(--navy-soft); background: var(--navy-soft); color: var(--navy); }
+.grid-empty { grid-column: 1 / -1; margin: 24px 8px; color: var(--muted); font-size: 14px; text-align: center; line-height: 1.5; }
 #grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

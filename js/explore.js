@@ -6,6 +6,7 @@ import { supabase, photoUrl } from "./supabase.js";
 import { getAuth, onAuthChange, hasNickname, signIn } from "./auth.js";
 import { startTracking, getPosition, hasFreshPosition, onPosition } from "./geo.js";
 import { placeHash } from "./routes.js";
+import { FILTERS, filterPlaces, filterCounts, emptyMessage } from "./explore-rules.js";
 import { showToast, escapeHtml, icon } from "./ui.js";
 
 const CAMPUS_CENTER = [37.63237, 127.0789];
@@ -26,11 +27,13 @@ const placesListeners = [];
 let started = false;    // 첫 주소를 처리했는지(링크로 바로 들어온 상세와 앱 안에서 연 상세를 가른다)
 let backInApp = false;  // 지금 상세를 앱 안(격자·랭킹)에서 열었는지. 그렇다면 ← 는 history.back()
 let renderedPlaceId = null; // 상세에 지금 그려져 있는 장소
+let gridFilterNow = "unfound"; // 사진 격자 거르기. 앱을 쓰는 동안만 기억하고, 새로 열면 미발견
 let gridScroll = 0;    // 격자 스크롤 위치. 상세가 보이는 동안 패널 높이가 줄어 0으로 잘리므로 따로 기억한다
 
 const mapEl = document.getElementById("map");
 const photosPanel = document.getElementById("photos");
 const grid = document.getElementById("grid");
+const gridFilter = document.getElementById("grid-filter");
 const detail = document.getElementById("detail");
 const detailTitle = document.getElementById("detail-title");
 const detailContent = document.getElementById("detail-content");
@@ -54,6 +57,14 @@ export function initExplore() {
   startTracking(map);
 
   detail.addEventListener("click", onDetailClick);
+  gridFilter.addEventListener("click", (e) => {
+    const button = e.target.closest("button[data-filter]");
+    if (!button || button.dataset.filter === gridFilterNow) return;
+    gridFilterNow = button.dataset.filter;
+    gridScroll = 0;
+    photosPanel.scrollTop = 0;
+    renderGrid();
+  });
   photosPanel.addEventListener("scroll", () => {
     if (route.screen === "photos") gridScroll = photosPanel.scrollTop;
   });
@@ -157,8 +168,18 @@ function renderMarkers() {
 
 // ---------- 사진 격자 / 진행도 ----------
 
+const FILTER_LABELS = { unfound: "미발견", found: "발견", all: "전체" };
+
 function renderGrid() {
-  grid.innerHTML = places.map((place) => `
+  const counts = filterCounts(places);
+  gridFilter.innerHTML = FILTERS.map((f) => `
+    <button type="button" data-filter="${f}" aria-pressed="${f === gridFilterNow}">${FILTER_LABELS[f]} ${counts[f]}</button>`).join("");
+  const shown = filterPlaces(places, gridFilterNow);
+  if (shown.length === 0) {
+    grid.innerHTML = `<p class="grid-empty">${escapeHtml(emptyMessage(gridFilterNow))}</p>`;
+    return;
+  }
+  grid.innerHTML = shown.map((place) => `
     <a class="cell ${place.found ? "found" : ""}" href="${escapeHtml(placeHash(place.id))}">
       <img src="${escapeHtml(photoUrl(place.photo_path))}" alt="" loading="lazy">
       ${place.found ? `<span class="badge">${icon("star")}</span>` : ""}
