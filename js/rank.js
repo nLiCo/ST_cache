@@ -5,9 +5,10 @@ import { getAuth, onAuthChange, signIn, openNicknameDialog } from "./auth.js";
 import { onPlacesChange } from "./explore.js";
 import { placeHash } from "./routes.js";
 import { escapeHtml } from "./ui.js";
-import { formatScore, scoreBreakdown, statusLabel, uploadedPlaceNote, placeCounts, scoreSum, accountChanged } from "./rank-rules.js";
+import { formatScore, statusLabel, uploadedPlaceNote, placeCounts, scoreSum, accountChanged, splitPodium, meBar } from "./rank-rules.js";
 
 const section = document.getElementById("rank");
+const bar = document.getElementById("rank-bar");
 
 let visible = false;
 let places = [];          // public_places 행(내가 찾은 장소를 거르려고)
@@ -21,6 +22,7 @@ let lastUserId = null;    // 마지막으로 본 로그인 계정(계정이 바�
 
 export function initRank() {
   section.addEventListener("click", onClick);
+  bar.addEventListener("click", onBarClick);
   onPlacesChange((list) => {
     places = list;
     if (visible) render();
@@ -42,6 +44,7 @@ export function setRankVisible(next) {
   if (visible && !next) savedScroll = section.scrollTop; // hidden이 되면 0으로 잘리므로 먼저 기억
   section.hidden = !next;
   visible = next;
+  renderBar();
   if (next) {
     restoring = true;
     reload();
@@ -74,11 +77,17 @@ async function loadMine() {
   render();
 }
 
+// 바닥 막대: 내 순위면 내 줄로 가고, 로그인·닉네임이 필요하면 그 창을 연다.
+function onBarClick() {
+  const kind = bar.dataset.kind;
+  if (kind === "login") signIn();
+  else if (kind === "nickname") openNicknameDialog();
+  else if (kind === "me") section.querySelector("[data-me]")?.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+
 function onClick(e) {
   const action = e.target.closest("[data-action]")?.dataset.action;
-  if (action === "login") signIn();
-  else if (action === "nickname") openNicknameDialog();
-  else if (action === "retry-board") { loadBoard(); render(); }
+  if (action === "retry-board") { loadBoard(); render(); }
   else if (action === "retry-mine") { loadMine(); render(); }
 }
 
@@ -87,47 +96,57 @@ function onClick(e) {
 function render() {
   if (!visible) return;
   const auth = getAuth();
-  const parts = ["<h2>랭킹</h2>", renderMe(auth), renderBoard()];
+  const isAdmin = auth.ready && auth.user && auth.profile?.nickname && auth.profile.role === "admin";
+  const parts = ["<h2>랭킹</h2>"];
+  if (isAdmin) parts.push('<p class="rank-note">관리자 계정은 랭킹에 나오지 않아요</p>');
+  parts.push(renderBoard());
   if (auth.user) parts.push(renderFound(), renderUploaded());
   section.innerHTML = parts.join("");
+  renderBar();
   if (restoring && board !== undefined) section.scrollTop = savedScroll;
+}
+
+function renderBar() {
+  const info = meBar(getAuth(), board);
+  bar.hidden = !visible || info.kind === "none";
+  bar.dataset.kind = info.kind;
+  bar.textContent = info.text;
+  section.classList.toggle("has-bar", !bar.hidden); // 목록 끝이 막대에 가리지 않게 아래 여백을 둔다
 }
 
 function failure(message, action) {
   return `<div class="rank-fail"><p>${message}</p><button type="button" data-action="${action}">다시 시도</button></div>`;
 }
 
-function renderMe({ ready, user, profile }) {
-  if (!ready) return "";
-  if (!user) {
-    return '<div class="rank-me"><p>로그인하면 내 순위가 보여요</p><button type="button" class="primary" data-action="login">구글로 로그인</button></div>';
-  }
-  if (!profile?.nickname) {
-    return '<div class="rank-me"><p>닉네임을 정하면 랭킹에 나와요</p><button type="button" class="primary" data-action="nickname">닉네임 정하기</button></div>';
-  }
-  if (profile.role === "admin") {
-    return '<div class="rank-me"><p>관리자 계정은 랭킹에 나오지 않아요</p></div>';
-  }
-  const row = Array.isArray(board) ? board.find((r) => r.is_me) : null;
-  if (!row) return "";
-  const counts = placeCounts(row);
-  return `<div class="rank-me"><p><strong>${escapeHtml(row.rank)}위</strong> · ${escapeHtml(scoreBreakdown(row))}${counts ? ` · ${escapeHtml(counts)}` : ""}</p></div>`;
-}
-
 function renderBoard() {
   if (board === undefined) return '<p class="rank-note">불러오는 중이에요</p>';
   if (board === null) return failure("랭킹을 불러오지 못했어요", "retry-board");
   if (board.length === 0) return '<p class="rank-note">아직 랭킹에 오른 사람이 없어요</p>';
-  const rows = board.map((r) => `
-    <li class="rank-row${r.is_me ? " me" : ""}">
+  const { podium, rest } = splitPodium(board);
+  return renderPodium(podium) + (rest.length ? `<ol class="rank-list">${rest.map(renderRow).join("")}</ol>` : "");
+}
+
+// 1~3위 시상대. 가운데가 1등, 왼쪽이 2번째, 오른쪽이 3번째(자리는 CSS가 정한다). 칸 안 숫자는 실제 순위.
+function renderPodium(podium) {
+  const cells = podium.map((r, i) => `
+    <div class="pod pod-${i + 1}${r.is_me ? " me" : ""}"${r.is_me ? " data-me" : ""}>
+      <span class="pod-rank">${escapeHtml(r.rank)}</span>
+      <span class="pod-nick">${escapeHtml(r.nickname)}</span>
+      <span class="pod-score">${formatScore(r.score)}점</span>
+    </div>`).join("");
+  return `<div class="podium">${cells}</div>`;
+}
+
+function renderRow(r) {
+  return `
+    <li class="rank-row${r.is_me ? " me" : ""}"${r.is_me ? " data-me" : ""}>
       <span class="pos">${escapeHtml(r.rank)}</span>
       <span class="who">
         <span class="nick">${escapeHtml(r.nickname)}</span>
         ${placeCounts(r) ? `<small>${escapeHtml(placeCounts(r))}</small>` : ""}
       </span>
       <span class="pts">${formatScore(r.score)}점<small>${escapeHtml(scoreSum(r))}</small></span>
-    </li>`).join("");
-  return `<ol class="rank-list">${rows}</ol>`;
+    </li>`;
 }
 
 function thumb(path) {

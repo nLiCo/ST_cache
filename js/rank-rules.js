@@ -42,3 +42,21 @@ export function uploadedPlaceNote(place) {
   if (!place.finder_count) return "아직 찾은 사람이 없어요";
   return `${place.finder_count}명이 찾았어요 · +${formatScore(place.upload_score)}점`;
 }
+
+// 시상대 = 정렬된 목록의 앞 3명(공동 순위여도 3명만, 칸 안 숫자는 실제 순위). 나머지는 4번째 사람부터 목록.
+export function splitPodium(board) {
+  return { podium: board.slice(0, 3), rest: board.slice(3) };
+}
+
+// 바닥에 고정하는 내 순위 막대. kind: me(내 줄로 가기) / login / nickname / none(막대 없음).
+// board: undefined(읽는 중) / null(실패) / 배열.
+export function meBar({ ready, user, profile }, board) {
+  const none = { kind: "none", text: "" };
+  if (ready === false) return none;
+  if (!user) return { kind: "login", text: "로그인하면 내 순위가 보여요" };
+  if (!profile?.nickname) return { kind: "nickname", text: "닉네임을 정하면 랭킹에 나와요" };
+  if (profile.role === "admin") return none;
+  const row = Array.isArray(board) ? board.find((r) => r.is_me) : null;
+  if (!row) return none;
+  return { kind: "me", text: `나는 ${row.rank}위 · ${scoreBreakdown(row)}` };
+}

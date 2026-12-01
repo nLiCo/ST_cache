@@ -12,6 +12,7 @@
 :root {
   --navy: #0E2B4E;
   --navy-soft: #E3ECF7;
+  --navy-faint: #F4F6F8;  /* 시상대 3번째 칸 */
   --gold: #FFC21A;        /* 선·작은 것 */
   --gold-band: #FFCD45;   /* 넓은 면 */
   --hint-bg: #FFF5DC;
@@ -536,12 +537,35 @@ body[data-screen="place"] #detail { display: flex; }
 #rank h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
 #rank h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 800; }
 #rank button { font: inherit; }
-#rank button.primary {
-  display: block; width: 100%; min-height: 50px; margin: 8px 0 0; padding: 12px;
-  border: 0; border-radius: var(--r-btn); background: var(--navy); color: #fff; font-weight: 800;
+/* 1~3위 시상대: 남색 계열(금색·메달색은 "발견"만 쓰는 색이라 안 씀). 가운데가 1등 */
+#rank .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; margin: 8px 0 16px; }
+#rank .pod {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
+  min-width: 0;
+  padding: 12px 8px;
+  border-radius: var(--r-md) var(--r-md) var(--r-sm) var(--r-sm);
+  text-align: center;
 }
-#rank .rank-me { margin-bottom: 12px; padding: 12px; border-radius: var(--r-md); background: var(--navy-soft); font-size: 16px; }
-#rank .rank-me p { margin: 0; }
+#rank .pod-1 { grid-column: 2; grid-row: 1; min-height: 136px; background: var(--navy); color: #fff; }
+#rank .pod-2 { grid-column: 1; grid-row: 1; min-height: 112px; background: var(--navy-soft); color: var(--navy); }
+#rank .pod-3 { grid-column: 3; grid-row: 1; min-height: 96px; background: var(--navy-faint); color: var(--ink); }
+#rank .pod.me { outline: 2px solid var(--navy); outline-offset: 2px; }
+#rank .pod-rank { font-size: 22px; font-weight: 800; }
+#rank .pod-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
+#rank .pod-score { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: clamp(12px, 4.2vw, 16px); font-weight: 800; }
+#rank.has-bar { padding-bottom: 68px; } /* 막대 높이 48 + 아래 간격 8 + 12 */
+/* 내 순위 막대: 아래 탭 바로 위에 고정 */
+#rank-bar {
+  position: fixed; left: 12px; right: 12px; bottom: calc(var(--tabs-h) + 8px);
+  z-index: 900;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0; border-radius: var(--r-btn);
+  background: var(--navy-soft); color: var(--navy);
+  font: inherit; font-size: 16px; font-weight: 800;
+  box-shadow: var(--shadow-bar);
+  cursor: pointer;
+}
 #rank .rank-note { color: var(--muted); font-size: 14px; }
 #rank .rank-fail { padding: 12px; border-radius: var(--r-md); background: var(--hint-bg); font-size: 14px; }
 #rank .rank-fail p { margin: 0 0 8px; }
@@ -563,5 +587,7 @@ body[data-screen="place"] #detail { display: flex; }
 #rank .rank-place em.rejected { color: var(--danger); }
 @media (min-width: 900px) {
   #rank { padding: 16px max(16px, calc((100% - 720px) / 2)); }
+  #rank.has-bar { padding-bottom: 76px; }
+  #rank-bar { bottom: 16px; left: 50%; right: auto; width: min(720px, calc(100% - 32px)); transform: translateX(-50%); }
   #rank .rank-places { grid-template-columns: repeat(4, 1fr); }
 }
