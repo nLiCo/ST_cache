@@ -21,7 +21,8 @@ export function initViewer() {
   document.getElementById("viewer-close").addEventListener("click", () => history.back());
   window.addEventListener("popstate", () => { if (isOpen) hide(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen) history.back(); });
-  viewerEl.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
+  // Panzoom이 사진 위 pointerdown을 막아(stopPropagation) 버블 단계에서는 못 받으므로 캡처 단계에서 듣는다.
+  viewerEl.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; }, { capture: true });
   viewerEl.addEventListener("pointerup", onPointerUp);
 }
 
