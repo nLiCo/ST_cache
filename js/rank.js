@@ -5,7 +5,7 @@ import { getAuth, onAuthChange, signIn, openNicknameDialog } from "./auth.js";
 import { onPlacesChange } from "./explore.js";
 import { placeHash } from "./routes.js";
 import { escapeHtml } from "./ui.js";
-import { formatScore, scoreBreakdown, statusLabel, uploadedPlaceNote, placeCounts, scoreSum } from "./rank-rules.js";
+import { formatScore, scoreBreakdown, statusLabel, uploadedPlaceNote, placeCounts, scoreSum, accountChanged } from "./rank-rules.js";
 
 const section = document.getElementById("rank");
 
@@ -17,6 +17,7 @@ let boardRequest = 0;     // 늦게 온 응답이 새 응답을 덮어쓰지 않
 let mineRequest = 0;
 let savedScroll = 0;      // 숨기기 전 스크롤 위치
 let restoring = false;    // 다시 보일 때 데이터가 그려지면 스크롤을 되돌린다
+let lastUserId = null;    // 마지막으로 본 로그인 계정(계정이 바뀌었는지 가르려고)
 
 export function initRank() {
   section.addEventListener("click", onClick);
@@ -24,10 +25,15 @@ export function initRank() {
     places = list;
     if (visible) render();
   });
-  onAuthChange(() => {
-    // 다른 계정의 데이터가 잠깐이라도 보이지 않게 로그인 데이터를 비운다.
-    board = undefined;
-    mine = undefined;
+  onAuthChange(({ user }) => {
+    const userId = user?.id ?? null;
+    // 계정이 바뀌면 다른 계정의 데이터가 잠깐이라도 보이지 않게 비운다.
+    // 닉네임만 바뀐 경우(같은 계정)는 목록을 둔 채 다시 불러와 바꿔 끼운다(깜빡임·스크롤 튐 방지).
+    if (accountChanged(lastUserId, userId)) {
+      board = undefined;
+      mine = undefined;
+    }
+    lastUserId = userId;
     if (visible) reload();
   });
 }

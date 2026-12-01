@@ -26,6 +26,12 @@ export function scoreSum(row) {
   return `${formatScore(row.find_score)} + ${formatScore(row.upload_score)}`;
 }
 
+// 로그인 상태 알림이 왔을 때 계정 자체가 바뀌었는지(로그인·로그아웃·다른 계정).
+// 닉네임만 바뀐 같은 계정이면 거짓이라, 랭킹 화면이 목록을 비우지 않고 새 데이터로 바꿔 끼운다.
+export function accountChanged(prevUserId, nextUserId) {
+  return (prevUserId ?? null) !== (nextUserId ?? null);
+}
+
 export function statusLabel(status) {
   return STATUS_LABELS[status] ?? "";
 }
