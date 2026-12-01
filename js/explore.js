@@ -6,7 +6,7 @@ import { supabase, photoUrl } from "./supabase.js";
 import { getAuth, onAuthChange, hasNickname, signIn } from "./auth.js";
 import { startTracking, getPosition, hasFreshPosition, onPosition } from "./geo.js";
 import { placeHash } from "./routes.js";
-import { showToast, escapeHtml } from "./ui.js";
+import { showToast, escapeHtml, icon } from "./ui.js";
 
 const CAMPUS_CENTER = [37.63237, 127.0789];
 // 지도를 끌고 갈 수 있는 범위. OSM의 캠퍼스 경계 사각형에 사방 약 150m 여유를 둔다
@@ -139,7 +139,7 @@ function drawMe({ lat, lng, accuracy }) {
 
 const starIcon = L.divIcon({
   className: "",
-  html: '<div class="place-marker found">★</div>',
+  html: `<div class="place-marker found">${icon("star")}</div>`,
   iconSize: [34, 34],
   iconAnchor: [17, 17],
 });
@@ -161,7 +161,7 @@ function renderGrid() {
   grid.innerHTML = places.map((place) => `
     <a class="cell ${place.found ? "found" : ""}" href="${escapeHtml(placeHash(place.id))}">
       <img src="${escapeHtml(photoUrl(place.photo_path))}" alt="" loading="lazy">
-      ${place.found ? '<span class="badge">★</span>' : ""}
+      ${place.found ? `<span class="badge">${icon("star")}</span>` : ""}
       <span class="label">${escapeHtml(place.name ?? HIDDEN_NAME)}</span>
     </a>`).join("");
 }
@@ -172,7 +172,7 @@ function renderProgress() {
   const foundCount = findable.filter((p) => p.found).length;
   const progress = document.getElementById("progress");
   progress.setAttribute("aria-label", `찾은 장소 ${foundCount} / ${findable.length}`);
-  progress.innerHTML = `<span class="prog-star" aria-hidden="true">★</span><span>${foundCount} / ${findable.length}</span>`;
+  progress.innerHTML = `<span class="prog-star" aria-hidden="true">${icon("star")}</span><span>${foundCount} / ${findable.length}</span>`;
 }
 
 // ---------- 사진 상세 ----------
@@ -191,8 +191,8 @@ function renderDetail() {
   const uploader = `<div class="uploader">올린 사람: ${escapeHtml(place.uploader_nickname)}</div>`;
   // 찾기 전 장소의 힌트는 스포일러가 될 수 있어 눌러야 열린다. 내가 올린 장소는 바로 보인다.
   const hintText = place.hint ? escapeHtml(place.hint) : "";
-  const hint = hintText ? `<div class="hint">💡 ${hintText}</div>` : "";
-  const foldedHint = hintText ? `<details class="hint"><summary>💡 힌트 보기</summary>${hintText}</details>` : "";
+  const hint = hintText ? `<div class="hint">${icon("bulb")} ${hintText}</div>` : "";
+  const foldedHint = hintText ? `<details class="hint"><summary>${icon("bulb")} 힌트 보기</summary>${hintText}</details>` : "";
   const story = place.story ? `<p class="story">${escapeHtml(place.story)}</p>` : "";
 
   checkResult.hidden = true;
@@ -203,12 +203,12 @@ function renderDetail() {
   } else if (place.found) {
     detailTitle.textContent = place.name;
     detailContent.innerHTML = `${photo}${story}${uploader}`;
-    detailAction.innerHTML = '<div class="status found">★ 찾은 장소</div>';
+    detailAction.innerHTML = `<div class="status found">${icon("star")} 찾은 장소</div>`;
   } else {
     // 남은 거리는 보여 주지 않는다. 사진만 보고 추측해서 찾아가는 게 핵심이다.
     detailTitle.textContent = HIDDEN_NAME;
     detailContent.innerHTML = `${photo}${foldedHint}${uploader}`;
-    detailAction.innerHTML = '<button type="button" class="confirm" data-action="confirm">📍 여기가 맞나 확인</button>';
+    detailAction.innerHTML = `<button type="button" class="confirm" data-action="confirm">${icon("pin")} 여기가 맞나 확인</button>`;
   }
   if (renderedPlaceId !== place.id) detailContent.scrollTop = 0;
   renderedPlaceId = place.id;
