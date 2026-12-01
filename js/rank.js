@@ -91,9 +91,6 @@ function failure(message, action) {
   return `<div class="rank-fail"><p>${message}</p><button type="button" data-action="${action}">다시 시도</button></div>`;
 }
 
-// 마이그레이션 전에는 find_score·upload_score 칸이 없다. 없으면 0.0으로 꾸미지 않고 내역을 뺀다.
-const hasBreakdown = (row) => row.find_score != null && row.upload_score != null;
-
 function renderMe({ ready, user, profile }) {
   if (!ready) return "";
   if (!user) {
@@ -108,7 +105,7 @@ function renderMe({ ready, user, profile }) {
   const row = Array.isArray(board) ? board.find((r) => r.is_me) : null;
   if (!row) return "";
   const counts = placeCounts(row);
-  return `<div class="rank-me"><p><strong>${escapeHtml(row.rank)}위</strong> · ${escapeHtml(hasBreakdown(row) ? scoreBreakdown(row) : `${formatScore(row.score)}점`)}${counts ? ` · ${escapeHtml(counts)}` : ""}</p></div>`;
+  return `<div class="rank-me"><p><strong>${escapeHtml(row.rank)}위</strong> · ${escapeHtml(scoreBreakdown(row))}${counts ? ` · ${escapeHtml(counts)}` : ""}</p></div>`;
 }
 
 function renderBoard() {
@@ -122,7 +119,7 @@ function renderBoard() {
         <span class="nick">${escapeHtml(r.nickname)}</span>
         ${placeCounts(r) ? `<small>${escapeHtml(placeCounts(r))}</small>` : ""}
       </span>
-      <span class="pts">${formatScore(r.score)}점${hasBreakdown(r) ? `<small>${escapeHtml(scoreSum(r))}</small>` : ""}</span>
+      <span class="pts">${formatScore(r.score)}점<small>${escapeHtml(scoreSum(r))}</small></span>
     </li>`).join("");
   return `<ol class="rank-list">${rows}</ol>`;
 }
