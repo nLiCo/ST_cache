@@ -1,7 +1,15 @@
 // 랭킹 문구 규칙 테스트. 실행: node --test "tests/*.test.mjs"
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatScore, scoreBreakdown, statusLabel, uploadedPlaceNote, placeCounts, scoreSum } from "../js/rank-rules.js";
+import { formatScore, scoreBreakdown, statusLabel, uploadedPlaceNote, placeCounts, scoreSum, accountChanged } from "../js/rank-rules.js";
+
+test("accountChanged: 계정이 바뀔 때만 참(닉네임만 바뀌면 거짓)", () => {
+  assert.equal(accountChanged("u1", "u1"), false); // 닉네임 정하기 등 같은 계정
+  assert.equal(accountChanged(null, null), false); // 비로그인 그대로
+  assert.equal(accountChanged("u1", null), true);  // 로그아웃
+  assert.equal(accountChanged(null, "u1"), true);  // 로그인
+  assert.equal(accountChanged("u1", "u2"), true);  // 다른 계정
+});
 
 test("placeCounts: 발견한 곳과 올린 곳 수, 0은 뺀다", () => {
   assert.equal(placeCounts({ found_count: 6, upload_count: 1 }), "발견 6 / 등록 1");
