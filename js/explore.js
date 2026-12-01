@@ -8,7 +8,7 @@ import { startTracking, getPosition, hasFreshPosition, onPosition } from "./geo.
 import { placeHash } from "./routes.js";
 import { showToast, escapeHtml } from "./ui.js";
 
-export const CAMPUS_CENTER = [37.63237, 127.0789];
+const CAMPUS_CENTER = [37.63237, 127.0789];
 // 지도를 끌고 갈 수 있는 범위. OSM의 캠퍼스 경계 사각형에 사방 약 150m 여유를 둔다
 // (가장자리 별·카드가 잘리지 않게). 장소 좌표로 계산하지 않는다.
 const CAMPUS_BOUNDS = [[37.6268, 127.0736], [37.6379, 127.0848]];
