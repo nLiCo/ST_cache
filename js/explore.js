@@ -8,6 +8,7 @@ import { startTracking, getPosition, hasFreshPosition, onPosition } from "./geo.
 import { placeHash } from "./routes.js";
 import { FILTERS, filterPlaces, filterCounts, emptyMessage } from "./explore-rules.js";
 import { showToast, escapeHtml, icon } from "./ui.js";
+import { openViewer } from "./viewer.js";
 
 const CAMPUS_CENTER = [37.63237, 127.0789];
 // 지도를 끌고 갈 수 있는 범위. OSM의 캠퍼스 경계 사각형에 사방 약 150m 여유를 둔다
@@ -208,7 +209,7 @@ function renderDetail() {
     showToast("장소를 찾을 수 없어요");
     return;
   }
-  const photo = `<img class="detail-photo" src="${escapeHtml(photoUrl(place.photo_path))}" alt="장소 사진">`;
+  const photo = `<button type="button" class="photo-box" data-action="expand" aria-label="사진 크게 보기"><img class="detail-photo" src="${escapeHtml(photoUrl(place.photo_path))}" alt="장소 사진">${icon("expand", "expand-ic")}</button>`;
   const uploader = `<div class="uploader">올린 사람: ${escapeHtml(place.uploader_nickname)}</div>`;
   // 찾기 전 장소의 힌트는 스포일러가 될 수 있어 눌러야 열린다. 내가 올린 장소는 바로 보인다.
   const hintText = place.hint ? escapeHtml(place.hint) : "";
@@ -219,16 +220,16 @@ function renderDetail() {
   checkResult.hidden = true;
   if (place.mine) {
     detailTitle.textContent = place.name;
-    detailContent.innerHTML = `${photo}${hint}${story}${uploader}`;
+    detailContent.innerHTML = `${photo}<div class="meta">${hint}${uploader}</div>${story}`;
     detailAction.innerHTML = '<div class="status">내가 올린 장소</div>';
   } else if (place.found) {
     detailTitle.textContent = place.name;
-    detailContent.innerHTML = `${photo}${story}${uploader}`;
-    detailAction.innerHTML = `<div class="status found">${icon("star")} 찾은 장소</div>`;
+    detailContent.innerHTML = `${photo}<div class="meta">${uploader}</div>${story}`;
+    detailAction.innerHTML = '<div class="status">발견한 장소</div>';
   } else {
     // 남은 거리는 보여 주지 않는다. 사진만 보고 추측해서 찾아가는 게 핵심이다.
     detailTitle.textContent = HIDDEN_NAME;
-    detailContent.innerHTML = `${photo}${foldedHint}${uploader}`;
+    detailContent.innerHTML = `${photo}<div class="meta">${foldedHint}${uploader}</div>`;
     detailAction.innerHTML = `<button type="button" class="confirm" data-action="confirm">${icon("pin")} 여기가 맞나 확인</button>`;
   }
   if (renderedPlaceId !== place.id) detailContent.scrollTop = 0;
@@ -251,6 +252,12 @@ function showResult(html) {
 }
 
 async function onDetailClick(e) {
+  const expand = e.target.closest('[data-action="expand"]');
+  if (expand) {
+    const img = expand.querySelector("img");
+    openViewer(img.src, img.alt);
+    return;
+  }
   if (e.target.closest('[data-action="login"]')) {
     signIn();
     return;

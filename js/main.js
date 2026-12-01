@@ -6,6 +6,7 @@ import { parseRoute, photosTabHash } from "./routes.js";
 import { initUpload, setUploadVisible } from "./upload.js";
 import { initRank, setRankVisible } from "./rank.js";
 import { initDebug } from "./debug.js";
+import { initViewer } from "./viewer.js";
 
 const account = document.getElementById("account");
 
@@ -67,5 +68,6 @@ initExplore();
 initUpload();
 initRank();
 initDebug();
+initViewer();
 window.addEventListener("hashchange", route);
 route();
