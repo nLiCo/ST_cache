@@ -247,7 +247,7 @@ function renderDetail() {
     }
     const band = fresh ? `<div class="found-band">${icon("star")} 발견했어요!</div>` : "";
     detailContent.classList.toggle("just-found", fresh);
-    detailContent.innerHTML = `${photoBox(true)}${band}<div class="meta">${uploader}</div>${story}`;
+    detailContent.innerHTML = `${photoBox(true)}${band}${story}<div class="meta">${uploader}</div>`;
     detailAction.innerHTML = '<div class="status">발견한 장소</div>';
   } else {
     // 남은 거리는 보여 주지 않는다. 사진만 보고 추측해서 찾아가는 게 핵심이다.
