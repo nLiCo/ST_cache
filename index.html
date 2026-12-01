@@ -66,14 +66,18 @@
         <input id="upload-name" type="text" maxlength="30" autocomplete="off">
         <span class="count" data-for="upload-name" data-max="30"></span>
       </label>
-      <label>힌트 (선택)
-        <input id="upload-hint" type="text" maxlength="100" autocomplete="off">
-        <span class="count" data-for="upload-hint" data-max="100"></span>
-      </label>
-      <label>이야기 (선택, 찾은 사람에게만 보여요)
-        <textarea id="upload-story" rows="4" maxlength="500"></textarea>
-        <span class="count" data-for="upload-story" data-max="500"></span>
-      </label>
+      <!-- 등록할 게 많아 보이지 않게 선택 항목은 접어 둔다 -->
+      <details id="upload-more">
+        <summary>더 적기 (선택): 힌트, 이야기</summary>
+        <label>힌트
+          <input id="upload-hint" type="text" maxlength="100" autocomplete="off">
+          <span class="count" data-for="upload-hint" data-max="100"></span>
+        </label>
+        <label>이야기 (찾은 사람에게만 보여요)
+          <textarea id="upload-story" rows="4" maxlength="500"></textarea>
+          <span class="count" data-for="upload-story" data-max="500"></span>
+        </label>
+      </details>
       <div id="upload-error" role="alert"></div>
       <button type="submit" id="upload-submit" class="primary">등록하기</button>
     </form>

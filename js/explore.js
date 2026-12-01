@@ -187,7 +187,10 @@ function renderDetail() {
   }
   const photo = `<img class="detail-photo" src="${escapeHtml(photoUrl(place.photo_path))}" alt="장소 사진">`;
   const uploader = `<div class="uploader">올린 사람: ${escapeHtml(place.uploader_nickname)}</div>`;
-  const hint = place.hint ? `<div class="hint">💡 ${escapeHtml(place.hint)}</div>` : "";
+  // 찾기 전 장소의 힌트는 스포일러가 될 수 있어 눌러야 열린다. 내가 올린 장소는 바로 보인다.
+  const hintText = place.hint ? escapeHtml(place.hint) : "";
+  const hint = hintText ? `<div class="hint">💡 ${hintText}</div>` : "";
+  const foldedHint = hintText ? `<details class="hint"><summary>💡 힌트 보기</summary>${hintText}</details>` : "";
   const story = place.story ? `<p class="story">${escapeHtml(place.story)}</p>` : "";
 
   checkResult.hidden = true;
@@ -202,7 +205,7 @@ function renderDetail() {
   } else {
     // 남은 거리는 보여 주지 않는다. 사진만 보고 추측해서 찾아가는 게 핵심이다.
     detailTitle.textContent = HIDDEN_NAME;
-    detailContent.innerHTML = `${photo}${hint}${uploader}`;
+    detailContent.innerHTML = `${photo}${foldedHint}${uploader}`;
     detailAction.innerHTML = '<button type="button" class="confirm" data-action="confirm">📍 여기가 맞나 확인</button>';
   }
   if (renderedPlaceId !== place.id) detailContent.scrollTop = 0;

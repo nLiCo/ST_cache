@@ -186,7 +186,11 @@ body[data-screen="place"] #detail { display: flex; }
   background: #f4f1e6;
   font-size: 15px;
 }
+#detail details.hint summary { cursor: pointer; font-weight: 700; color: #7a5c00; }
+#detail details.hint[open] summary { margin-bottom: 6px; }
 #detail .story { line-height: 1.6; }
+#upload-more { margin-top: 12px; }
+#upload-more summary { cursor: pointer; color: #1f3b2d; font-size: 14px; font-weight: 700; padding: 6px 0; }
 #detail .uploader { margin-top: 8px; font-size: 13px; color: #666; }
 #detail-actions { padding: 8px 12px 10px; border-top: 1px solid #eee; }
 #detail-action { display: flex; min-height: 64px; }

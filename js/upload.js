@@ -141,6 +141,7 @@ function resetForm() {
   pendingPin = null;
   clearPhoto();
   for (const el of Object.values(fields)) el.value = "";
+  $("upload-more").open = false;
   renderCounts();
   showError("");
 }
