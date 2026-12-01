@@ -121,10 +121,48 @@ button, input, textarea { font-family: inherit; }
 }
 #upload button.primary:disabled { background: var(--icon-off); }
 #upload button.primary .ic { width: 18px; height: 18px; vertical-align: -3px; }
-#upload-accuracy { font-size: 14px; }
+#upload-accuracy { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+#upload-accuracy::before { content: ""; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--dot-wait); }
+#upload-accuracy[data-state="ok"]::before { background: var(--dot-ok); }
+/* 사진 자리: 점선 큰 칸(사진 찍기 버튼) → 찍으면 같은 크기의 미리보기 */
+.shot-area { margin: 12px 0 8px; }
+#upload .shot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: min(36vh, 240px); min-height: 160px;
+  padding: 16px;
+  border: 2px dashed var(--icon-off);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--navy);
+  font: inherit; cursor: pointer;
+}
+#upload .shot:disabled { color: var(--muted); cursor: default; }
+#upload .shot .ic { width: 32px; height: 32px; vertical-align: 0; }
+#upload .shot-title { font-size: 18px; font-weight: 800; }
+#upload-photo { position: relative; height: min(36vh, 240px); min-height: 160px; }
+#upload-pinned, #upload-retake {
+  position: absolute; bottom: 8px;
+  display: flex; align-items: center;
+  min-height: 32px; padding: 0 12px;
+  border: 0; border-radius: var(--r-pill);
+  background: rgba(14, 43, 78, .75); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 700;
+}
+#upload-pinned { left: 8px; margin: 0; }
+#upload-retake { right: 8px; min-height: 40px; cursor: pointer; }
+#upload-retake:disabled { opacity: .6; cursor: default; }
+/* 등록 버튼: 아래 탭 바로 위에 고정. 폼 아래에 그만큼 여백을 둔다 */
+.submit-bar {
+  position: fixed; left: 0; right: 0; bottom: var(--tabs-h);
+  z-index: 900;
+  padding: 8px 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow-bar-up);
+}
+.submit-bar button.primary { margin: 0; }
+#upload-form { padding-bottom: 76px; } /* 막대 높이 66 + 10 */
 #upload .warn { margin-top: 4px; color: var(--warn-ink); font-size: 14px; font-weight: 700; }
-#upload-photo img { display: block; width: 100%; max-height: 50vh; object-fit: contain; border-radius: var(--r-md); background: var(--line); }
-#upload-pinned { margin: 4px 0 8px; color: var(--navy); font-size: 14px; }
+#upload-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); background: var(--line); }
 #upload-form label { display: block; margin-top: 12px; font-size: 14px; font-weight: 700; }
 #upload-form input[type="text"], #upload-form textarea {
   display: block;
@@ -444,6 +482,8 @@ body[data-screen="place"] #detail { display: flex; }
   #map { bottom: 0; right: var(--panel-w); }
   #photos { bottom: 0; left: auto; width: var(--panel-w); border-left: 1px solid var(--line); }
   #upload, #rank { bottom: 0; }
+  #upload { padding: 16px max(16px, calc((100% - 520px) / 2)); }
+  .submit-bar { bottom: 0; padding: 8px max(16px, calc((100% - 520px) / 2)); }
   #grid { grid-template-columns: repeat(3, 1fr); }
 }
 

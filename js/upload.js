@@ -34,6 +34,7 @@ export function initUpload() {
   onPosition(renderPosition);
   setInterval(renderPosition, 5000); // 위치 갱신이 멈춰 30초가 지나 낡는 경우도 잡는다
   cameraButton.addEventListener("click", openCamera);
+  $("upload-retake").addEventListener("click", openCamera);
   fileInput.addEventListener("change", onPhoto);
   form.addEventListener("submit", onSubmit);
   form.addEventListener("input", renderCounts);
@@ -77,8 +78,10 @@ function renderPosition() {
   $("upload-accuracy").textContent = status === "none"
     ? (MOCK ? "탐색 지도에서 먼저 위치를 찍어 주세요" : "위치를 확인하는 중이에요")
     : `현재 위치 정확도: ±${Math.round(pos.accuracy)}m`;
+  $("upload-accuracy").dataset.state = status === "ok" ? "ok" : "wait"; // 초록 점 = 준비, 주황 점 = 기다리는 중
   $("upload-wait").hidden = status !== "inaccurate";
   cameraButton.disabled = busy || status !== "ok";
+  $("upload-retake").disabled = cameraButton.disabled;
 }
 
 function openCamera() {
@@ -107,6 +110,7 @@ async function onPhoto() {
   $("upload-preview").src = previewUrl;
   $("upload-pinned").textContent = `위치 고정됨 ±${Math.round(pinned.accuracy)}m`;
   $("upload-photo").hidden = false;
+  cameraButton.hidden = true; // 같은 자리가 미리보기로 바뀐다. 다시 찍기는 미리보기 안 버튼
   showError("");
   renderSubmit();
 }
@@ -118,6 +122,7 @@ function clearPhoto() {
   previewUrl = null;
   $("upload-preview").removeAttribute("src");
   $("upload-photo").hidden = true;
+  cameraButton.hidden = false;
   renderSubmit();
 }
 
