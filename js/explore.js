@@ -170,7 +170,9 @@ function renderProgress() {
   // 내가 올린 장소는 찾을 수 없으니 전체에서 뺀다.
   const findable = places.filter((p) => !p.mine);
   const foundCount = findable.filter((p) => p.found).length;
-  document.getElementById("progress").textContent = `찾은 장소 ${foundCount} / ${findable.length}`;
+  const progress = document.getElementById("progress");
+  progress.setAttribute("aria-label", `찾은 장소 ${foundCount} / ${findable.length}`);
+  progress.innerHTML = `<span class="prog-star" aria-hidden="true">★</span><span>${foundCount} / ${findable.length}</span>`;
 }
 
 // ---------- 사진 상세 ----------
