@@ -10,9 +10,9 @@
 /* 모든 색·모서리·그림자·크기는 여기 변수로만 쓴다.
    금색은 "발견"에만. 글자 크기 12/14/16/18/22px, 굵기 500/700/800, 간격은 4의 배수. */
 :root {
-  --navy: #0E2B4E;
-  --navy-soft: #E3ECF7;
-  --navy-faint: #F4F6F8;  /* 시상대 3번째 칸 */
+  --main: #0C311F;        /* 주 색깔: 짙은 초록(2026-12-04, 예전 남색 #0E2B4E와 같은 밝기) */
+  --main-soft: #E1EDE6;
+  --faint: #F4F6F8;  /* 시상대 3번째 칸 */
   --gold: #FFC21A;        /* 선·작은 것 */
   --gold-band: #FFCD45;   /* 넓은 면 */
   --hint-bg: #FFF5DC;
@@ -28,24 +28,24 @@
   --warn-ink: #B5531C;
   --ok-ink: #1F6B3A;
   --me-blue: #2A7DE1;
-  --on-navy: #FFFFFF;      /* 남색·금색 위에 놓는 글자·아이콘 */
+  --on-main: #FFFFFF;      /* 메인 색·금색 위에 놓는 글자·아이콘 */
   --black: #000000;
-  --scrim: rgba(14, 43, 78, .65);          /* 사진 위 작은 버튼 */
-  --scrim-strong: rgba(14, 43, 78, .75);
+  --scrim: rgba(12, 49, 31, .65);          /* 사진 위 작은 버튼 */
+  --scrim-strong: rgba(12, 49, 31, .75);
   --scrim-btn: rgba(0, 0, 0, .55);         /* 검은 사진 보기 위 ✕ 버튼 */
   --shade: rgba(0, 0, 0, .65);             /* 격자 이름 줄 바탕 */
-  --shadow-pop: 0 2px 8px rgba(14, 43, 78, .30);
+  --shadow-pop: 0 2px 8px rgba(12, 49, 31, .30);
   --shadow-stamp: 0 2px 8px rgba(0, 0, 0, .35);
   --me-halo: rgba(42, 125, 225, .4);
-  --shadow-dialog: 0 4px 20px rgba(14, 43, 78, .30);
-  --backdrop: rgba(14, 43, 78, .40);
+  --shadow-dialog: 0 4px 20px rgba(12, 49, 31, .30);
+  --backdrop: rgba(12, 49, 31, .40);
   --shadow-marker: 0 1px 4px rgba(0, 0, 0, .4);
   --r-sm: 8px;
   --r-md: 12px;
   --r-btn: 14px;
   --r-pill: 999px;
-  --shadow-bar: 0 1px 4px rgba(14, 43, 78, .10);
-  --shadow-bar-up: 0 -1px 4px rgba(14, 43, 78, .10);
+  --shadow-bar: 0 1px 4px rgba(12, 49, 31, .10);
+  --shadow-bar-up: 0 -1px 4px rgba(12, 49, 31, .10);
   --topbar-h: 48px;
   --tabs-h: 58px;
   --panel-w: clamp(380px, 35vw, 500px);
@@ -93,7 +93,7 @@ button, input, textarea { font-family: inherit; }
   color: var(--ink);
   box-shadow: var(--shadow-bar);
 }
-#title { flex: none; font-size: 18px; font-weight: 800; color: var(--navy); }
+#title { flex: none; font-size: 18px; font-weight: 800; color: var(--main); }
 #menu { display: flex; gap: 4px; }
 #menu a {
   display: flex; align-items: center;
@@ -105,7 +105,7 @@ button, input, textarea { font-family: inherit; }
   font-weight: 700;
   text-decoration: none;
 }
-#menu a[aria-current="page"] { background: var(--navy-soft); color: var(--navy); }
+#menu a[aria-current="page"] { background: var(--main-soft); color: var(--main); }
 
 /* ② 등록 화면, ③ 랭킹 화면: 상단 아래 전체를 쓰고 길면 스크롤 */
 #upload,
@@ -126,8 +126,8 @@ button, input, textarea { font-family: inherit; }
   padding: 12px;
   border: 0;
   border-radius: var(--r-btn);
-  background: var(--navy);
-  color: var(--on-navy);
+  background: var(--main);
+  color: var(--on-main);
   font: inherit;
   font-weight: 800;
 }
@@ -145,7 +145,7 @@ button, input, textarea { font-family: inherit; }
   border: 2px dashed var(--icon-off);
   border-radius: var(--r-md);
   background: var(--bg);
-  color: var(--navy);
+  color: var(--main);
   font: inherit; cursor: pointer;
 }
 #upload .shot:disabled { color: var(--muted); cursor: default; }
@@ -157,7 +157,7 @@ button, input, textarea { font-family: inherit; }
   display: flex; align-items: center;
   min-height: 32px; padding: 0 12px;
   border: 0; border-radius: var(--r-pill);
-  background: var(--scrim-strong); color: var(--on-navy);
+  background: var(--scrim-strong); color: var(--on-main);
   font: inherit; font-size: 12px; font-weight: 700;
 }
 #upload-pinned { left: 8px; margin: 0; }
@@ -189,14 +189,14 @@ button, input, textarea { font-family: inherit; }
 #upload .count { display: block; text-align: right; color: var(--muted); font-size: 12px; font-weight: 500; }
 #upload-error { min-height: 1.4em; margin-top: 8px; color: var(--danger); font-size: 14px; }
 
-/* 상단 진행도: 금색 원 안 남색 별 + n / 전체 */
+/* 상단 진행도: 금색 원 안 짙은 초록 별 + n / 전체 */
 #progress { display: flex; align-items: center; gap: 4px; flex: none; margin-left: auto; font-size: 14px; font-weight: 700; }
 #progress .prog-star {
   display: flex; align-items: center; justify-content: center;
   width: 20px; height: 20px;
   border-radius: 50%;
   background: var(--gold);
-  color: var(--navy);
+  color: var(--main);
 }
 #progress .prog-star .ic { width: 12px; height: 12px; vertical-align: 0; }
 #account { display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 14px; }
@@ -211,7 +211,7 @@ button, input, textarea { font-family: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--bg);
-  color: var(--navy);
+  color: var(--main);
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
@@ -260,13 +260,13 @@ body[data-screen="place"] #detail { display: flex; }
 }
 #tabs .pill .ic { vertical-align: 0; }
 #tabs .lbl { color: var(--muted); font-size: 12px; font-weight: 500; }
-/* 지금 탭 = 색 + 모양: 남색 채운 아이콘 + 연한 남색 알약. 아니면 선 아이콘 */
+/* 지금 탭 = 색 + 모양: 짙은 초록 채운 아이콘 + 연한 초록 알약. 아니면 선 아이콘 */
 #tabs .ic-on { display: none; }
-#tabs a[aria-current="page"] { color: var(--navy); }
-#tabs a[aria-current="page"] .pill { background: var(--navy-soft); }
+#tabs a[aria-current="page"] { color: var(--main); }
+#tabs a[aria-current="page"] .pill { background: var(--main-soft); }
 #tabs a[aria-current="page"] .ic-off { display: none; }
 #tabs a[aria-current="page"] .ic-on { display: block; }
-#tabs a[aria-current="page"] .lbl { color: var(--navy); font-weight: 800; }
+#tabs a[aria-current="page"] .lbl { color: var(--main); font-weight: 800; }
 #menu { display: none; }
 
 /* 사진 격자 */
@@ -281,7 +281,7 @@ body[data-screen="place"] #detail { display: flex; }
   font: inherit; font-size: 14px; font-weight: 700;
   cursor: pointer;
 }
-#grid-filter button[aria-pressed="true"] { border-color: var(--navy-soft); background: var(--navy-soft); color: var(--navy); }
+#grid-filter button[aria-pressed="true"] { border-color: var(--main-soft); background: var(--main-soft); color: var(--main); }
 .grid-empty { grid-column: 1 / -1; margin: 24px 8px; color: var(--muted); font-size: 14px; text-align: center; line-height: 1.5; }
 #grid {
   display: grid;
@@ -295,7 +295,7 @@ body[data-screen="place"] #detail { display: flex; }
   border: 3px solid transparent;
   border-radius: var(--r-md);
   overflow: hidden;
-  color: var(--on-navy);
+  color: var(--on-main);
   text-decoration: none;
   background: var(--line);
 }
@@ -306,7 +306,7 @@ body[data-screen="place"] #detail { display: flex; }
   top: 8px; right: 8px;
   width: 24px; height: 24px;
   border-radius: 50%;
-  background: var(--gold); color: var(--navy);
+  background: var(--gold); color: var(--main);
   display: flex; align-items: center; justify-content: center;
 }
 .cell .badge .ic { width: 14px; height: 14px; vertical-align: 0; }
@@ -329,7 +329,7 @@ body[data-screen="place"] #detail { display: flex; }
 #detail-back {
   display: flex; align-items: center; justify-content: center;
   min-width: 40px; min-height: 40px;
-  color: var(--navy); text-decoration: none;
+  color: var(--main); text-decoration: none;
 }
 #detail-back .ic-back { width: 24px; height: 24px; stroke-width: 2; vertical-align: 0; }
 #detail-title { margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -355,13 +355,13 @@ body[data-screen="place"] #detail { display: flex; }
   border-radius: inherit;
   pointer-events: none;
 }
-.photo-box .stamp { /* 별 도장: 금색 원 안 남색 별 */
+.photo-box .stamp { /* 별 도장: 금색 원 안 짙은 초록 별 */
   position: absolute; top: 12px; right: 12px; z-index: 1;
   width: 28px; height: 28px;
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
   background: var(--gold);
-  color: var(--navy);
+  color: var(--main);
   box-shadow: var(--shadow-stamp);
 }
 .photo-box .stamp .ic { width: 16px; height: 16px; vertical-align: 0; }
@@ -371,7 +371,7 @@ body[data-screen="place"] #detail { display: flex; }
   width: 16px; height: 16px; padding: 8px;
   border-radius: 50%;
   background: var(--scrim);
-  color: var(--on-navy);
+  color: var(--on-main);
   vertical-align: 0;
 }
 /* 힌트(접힌 채)와 올린 사람을 한 줄에. 힌트를 열면 아래로 펼쳐진다 */
@@ -392,7 +392,7 @@ body[data-screen="place"] #detail { display: flex; }
 #detail details.hint[open] summary { margin-bottom: 8px; }
 #detail .story { line-height: 1.6; }
 #upload-more { margin-top: 12px; }
-#upload-more summary { cursor: pointer; color: var(--navy); font-size: 14px; font-weight: 700; padding: 8px 0; }
+#upload-more summary { cursor: pointer; color: var(--main); font-size: 14px; font-weight: 700; padding: 8px 0; }
 #detail .uploader { margin-top: 8px; font-size: 12px; color: var(--muted); }
 #detail-actions { padding: 8px 12px 12px; border-top: 1px solid var(--line); }
 #detail-action { display: flex; min-height: 64px; }
@@ -401,7 +401,7 @@ body[data-screen="place"] #detail { display: flex; }
   min-height: 50px;
   border: none;
   border-radius: var(--r-btn);
-  background: var(--navy); color: var(--on-navy);
+  background: var(--main); color: var(--on-main);
   font: inherit; font-size: 16px; font-weight: 800;
   cursor: pointer;
 }
@@ -412,7 +412,7 @@ body[data-screen="place"] #detail { display: flex; }
   flex: 1;
   display: flex; align-items: center; justify-content: center;
   border-radius: var(--r-btn);
-  background: var(--navy-soft); color: var(--navy);
+  background: var(--main-soft); color: var(--main);
   font-weight: 700;
 }
 #detail .check-result {
@@ -424,7 +424,7 @@ body[data-screen="place"] #detail { display: flex; }
 }
 #detail .link {
   border: none; background: none; padding: 0;
-  color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
+  color: var(--main); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
 }
 
 /* 찾은 순간(약 1.4초, 한 번): 테두리 감김 → 별 도장 → 제목이 이름으로(JS 0.6s) → 발견 띠 → 이야기.
@@ -435,7 +435,7 @@ body[data-screen="place"] #detail { display: flex; }
   margin-top: 12px; padding: 12px;
   border-radius: var(--r-md);
   background: var(--gold-band);
-  color: var(--navy);
+  color: var(--main);
   font-size: 18px; font-weight: 800;
 }
 .found-band .ic { width: 20px; height: 20px; vertical-align: 0; }
@@ -478,7 +478,7 @@ body[data-screen="place"] #detail { display: flex; }
   display: flex; align-items: center; justify-content: center;
   border: 0; border-radius: 50%;
   background: var(--scrim-btn);
-  color: var(--on-navy);
+  color: var(--on-main);
   cursor: pointer;
 }
 #viewer-close .ic { width: 22px; height: 22px; vertical-align: 0; }
@@ -505,7 +505,7 @@ body[data-screen="place"] #detail { display: flex; }
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: 18px;
-  color: var(--navy);
+  color: var(--main);
   border: 3px solid var(--bg);
   box-shadow: var(--shadow-marker);
 }
@@ -519,12 +519,12 @@ body[data-screen="place"] #detail { display: flex; }
   width: 40px; height: 40px;
   border-radius: 0;
   background: var(--bg);
-  color: var(--navy);
+  color: var(--main);
   font: 500 22px/40px var(--font);
   border-bottom: 1px solid var(--line);
 }
 .leaflet-bar a:last-child { border-bottom: 0; }
-.leaflet-bar a:hover, .leaflet-bar a:active { background: var(--navy-soft); color: var(--navy); }
+.leaflet-bar a:hover, .leaflet-bar a:active { background: var(--main-soft); color: var(--main); }
 
 /* 내 위치 마커 */
 .me-marker {
@@ -579,19 +579,19 @@ body[data-screen="place"] #detail { display: flex; }
 #nickname-dialog .actions button {
   min-height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--navy);
+  border: 1px solid var(--main);
   border-radius: var(--r-sm);
-  background: var(--bg); color: var(--navy);
+  background: var(--bg); color: var(--main);
   font: inherit; font-weight: 700;
 }
-#nickname-dialog .actions button[type="submit"] { background: var(--navy); color: var(--on-navy); }
+#nickname-dialog .actions button[type="submit"] { background: var(--main); color: var(--on-main); }
 
 #toast {
   position: fixed;
   top: 60px; left: 50%;
   transform: translateX(-50%);
   z-index: 1200;
-  background: var(--navy); color: var(--on-navy);
+  background: var(--main); color: var(--on-main);
   padding: 12px 16px;
   border-radius: var(--r-pill);
   font-size: 14px;
@@ -602,7 +602,7 @@ body[data-screen="place"] #detail { display: flex; }
 #rank h2 { margin: 0 0 12px; font-size: 18px; font-weight: 800; }
 #rank h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 800; }
 #rank button { font: inherit; }
-/* 1~3위 시상대: 남색 계열(금색·메달색은 "발견"만 쓰는 색이라 안 씀). 가운데가 1등 */
+/* 1~3위 시상대: 짙은 초록 계열(금색·메달색은 "발견"만 쓰는 색이라 안 씀). 가운데가 1등 */
 #rank .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: end; margin: 8px 0 16px; }
 #rank .pod {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px;
@@ -611,10 +611,10 @@ body[data-screen="place"] #detail { display: flex; }
   border-radius: var(--r-md) var(--r-md) var(--r-sm) var(--r-sm);
   text-align: center;
 }
-#rank .pod-1 { grid-column: 2; grid-row: 1; min-height: 136px; background: var(--navy); color: var(--on-navy); }
-#rank .pod-2 { grid-column: 1; grid-row: 1; min-height: 112px; background: var(--navy-soft); color: var(--navy); }
-#rank .pod-3 { grid-column: 3; grid-row: 1; min-height: 96px; background: var(--navy-faint); color: var(--ink); }
-#rank .pod.me { outline: 2px solid var(--navy); outline-offset: 2px; }
+#rank .pod-1 { grid-column: 2; grid-row: 1; min-height: 136px; background: var(--main); color: var(--on-main); }
+#rank .pod-2 { grid-column: 1; grid-row: 1; min-height: 112px; background: var(--main-soft); color: var(--main); }
+#rank .pod-3 { grid-column: 3; grid-row: 1; min-height: 96px; background: var(--faint); color: var(--ink); }
+#rank .pod.me { outline: 2px solid var(--main); outline-offset: 2px; }
 #rank .pod-rank { font-size: 22px; font-weight: 800; }
 #rank .pod-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
 #rank .pod-score { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: 16px; font-weight: 800; }
@@ -628,7 +628,7 @@ body[data-screen="place"] #detail { display: flex; }
   min-height: 48px;
   padding: 0 16px;
   border: 0; border-radius: var(--r-btn);
-  background: var(--navy); color: var(--on-navy); /* 시안 C: 진한 남색 막대(누를 곳 = 남색) */
+  background: var(--main); color: var(--on-main); /* 시안 C: 진한 짙은 초록 막대(누를 곳 = 짙은 초록) */
   font: inherit; font-size: 16px; font-weight: 800;
   box-shadow: var(--shadow-bar);
   cursor: pointer;
@@ -637,12 +637,12 @@ body[data-screen="place"] #detail { display: flex; }
 #rank .rank-note { color: var(--muted); font-size: 14px; }
 #rank .rank-fail { padding: 12px; border-radius: var(--r-md); background: var(--hint-bg); font-size: 14px; }
 #rank .rank-fail p { margin: 0 0 8px; }
-#rank .rank-fail button { min-height: 40px; padding: 0 12px; border: 1px solid var(--navy); border-radius: var(--r-sm); background: var(--bg); color: var(--navy); font-weight: 700; }
+#rank .rank-fail button { min-height: 40px; padding: 0 12px; border: 1px solid var(--main); border-radius: var(--r-sm); background: var(--bg); color: var(--main); font-weight: 700; }
 #rank .rank-list { margin: 0; padding: 0; list-style: none; }
 #rank .rank-row { display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-bottom: 1px solid var(--line); }
-#rank .rank-row.me { background: var(--navy-soft); border-radius: var(--r-sm); }
-#rank .rank-row.me small { color: var(--ink); } /* 연한 남색 위에서 보조 글자색은 대비 3.9:1이라 본문색으로 */
-#rank .pos { width: 28px; text-align: center; font-weight: 800; color: var(--navy); }
+#rank .rank-row.me { background: var(--main-soft); border-radius: var(--r-sm); }
+#rank .rank-row.me small { color: var(--ink); } /* 연한 초록 위에서 보조 글자색은 대비 3.9:1이라 본문색으로 */
+#rank .pos { width: 28px; text-align: center; font-weight: 800; color: var(--main); }
 #rank .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 #rank .nick { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #rank .pts { display: flex; flex-direction: column; align-items: flex-end; font-weight: 700; }
