@@ -77,12 +77,22 @@ async function loadMine() {
   render();
 }
 
-// 바닥 막대: 내 순위면 내 줄로 가고, 로그인·닉네임이 필요하면 그 창을 연다.
+// 바닥 막대: 내 순위면 내 줄로 가서 잠깐 강조하고(화면이 안 움직여도 어디인지 보이게), 로그인·닉네임이 필요하면 그 창을 연다.
 function onBarClick() {
   const kind = bar.dataset.kind;
   if (kind === "login") signIn();
   else if (kind === "nickname") openNicknameDialog();
-  else if (kind === "me") section.querySelector("[data-me]")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  else if (kind === "me") showMe();
+}
+
+function showMe() {
+  const me = section.querySelector("[data-me]");
+  if (!me) return;
+  me.scrollIntoView({ block: "center", behavior: "smooth" });
+  me.classList.remove("flash");
+  void me.offsetWidth; // 이어서 다시 눌러도 강조가 처음부터 다시 돌게
+  me.classList.add("flash");
+  me.addEventListener("animationend", () => me.classList.remove("flash"), { once: true });
 }
 
 function onClick(e) {

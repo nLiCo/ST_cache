@@ -623,6 +623,17 @@ body[data-screen="place"] #detail { display: flex; }
 #rank .pod-2 { grid-column: 1; grid-row: 1; min-height: 112px; background: var(--main-soft); color: var(--main); }
 #rank .pod-3 { grid-column: 3; grid-row: 1; min-height: 96px; background: var(--faint); color: var(--ink); }
 #rank .pod.me { outline: 2px solid var(--main); outline-offset: 2px; }
+/* 내 순위 막대를 눌렀을 때 내 줄(또는 시상대 칸)을 잠깐 강조 */
+#rank [data-me].flash { animation: me-flash 1.2s ease-in-out; }
+@keyframes me-flash {
+  0%, 100% { box-shadow: 0 0 0 0 var(--main); transform: none; }
+  20%, 60% { box-shadow: 0 0 0 4px var(--main); transform: scale(1.03); }
+  40%, 80% { box-shadow: 0 0 0 2px var(--main); transform: none; }
+}
+@keyframes me-ring { 0%, 100% { box-shadow: 0 0 0 4px var(--main); } }
+@media (prefers-reduced-motion: reduce) {
+  #rank [data-me].flash { animation-name: me-ring; } /* 움직임 없이 테두리만 잠깐 */
+}
 #rank .pod-rank { font-size: 22px; font-weight: 800; }
 #rank .pod-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
 #rank .pod-score { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: 16px; font-weight: 800; }
