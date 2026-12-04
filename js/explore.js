@@ -178,7 +178,7 @@ function renderMarkers() {
 
 // ---------- 사진 격자 / 진행도 ----------
 
-const FILTER_LABELS = { unfound: "미발견", found: "발견", all: "전체" };
+const FILTER_LABELS = { unfound: "미발견", found: "발견", mine: "등록", all: "전체" };
 
 function renderGrid() {
   const counts = filterCounts(places);
