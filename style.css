@@ -39,6 +39,7 @@
   --me-halo: rgba(42, 125, 225, .4);
   --shadow-dialog: 0 4px 20px rgba(12, 49, 31, .30);
   --backdrop: rgba(12, 49, 31, .40);
+  --tap: rgba(12, 49, 31, .12);            /* 폰에서 누를 때 덮는 색 */
   --shadow-marker: 0 1px 4px rgba(0, 0, 0, .4);
   --r-sm: 8px;
   --r-md: 12px;
@@ -55,6 +56,12 @@
 * { box-sizing: border-box; }
 /* display를 정한 요소도 hidden이면 숨긴다 */
 [hidden] { display: none !important; }
+
+/* 폰 브라우저의 기본 누름 효과(파란 덮개) 대신 옅은 초록. 물려받는 값이라 여기 한 곳이면 된다 */
+html { -webkit-tap-highlight-color: var(--tap); }
+/* 짙은 초록 버튼은 덮개가 안 보여서 살짝 흐려지는 것으로 알린다 */
+#upload button.primary:active:not(:disabled),
+#nickname-dialog .actions button[type="submit"]:active { opacity: .85; }
 
 html, body {
   margin: 0;
@@ -616,6 +623,17 @@ body[data-screen="place"] #detail { display: flex; }
 #rank .pod-2 { grid-column: 1; grid-row: 1; min-height: 112px; background: var(--main-soft); color: var(--main); }
 #rank .pod-3 { grid-column: 3; grid-row: 1; min-height: 96px; background: var(--faint); color: var(--ink); }
 #rank .pod.me { outline: 2px solid var(--main); outline-offset: 2px; }
+/* 내 순위 막대를 눌렀을 때 내 줄(또는 시상대 칸)을 잠깐 강조 */
+#rank [data-me].flash { animation: me-flash 1.2s ease-in-out; }
+@keyframes me-flash {
+  0%, 100% { box-shadow: 0 0 0 0 var(--main); transform: none; }
+  20%, 60% { box-shadow: 0 0 0 4px var(--main); transform: scale(1.03); }
+  40%, 80% { box-shadow: 0 0 0 2px var(--main); transform: none; }
+}
+@keyframes me-ring { 0%, 100% { box-shadow: 0 0 0 4px var(--main); } }
+@media (prefers-reduced-motion: reduce) {
+  #rank [data-me].flash { animation-name: me-ring; } /* 움직임 없이 테두리만 잠깐 */
+}
 #rank .pod-rank { font-size: 22px; font-weight: 800; }
 #rank .pod-nick { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 700; }
 #rank .pod-score { max-width: 100%; overflow: hidden; white-space: nowrap; font-size: 16px; font-weight: 800; }
