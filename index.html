@@ -92,14 +92,14 @@
       <div id="upload-wait" class="warn" hidden>이 자리에 서서 잠시 기다려 주세요</div>
       <p class="help">올리고 싶은 자리에 서서 사진을 찍어 주세요. 사진 찍기 버튼을 누르는 순간의 위치가 장소 위치가 돼요.</p>
       <label>이름 (필수)
-        <input id="upload-name" type="text" maxlength="30" autocomplete="off">
+        <input id="upload-name" type="text" maxlength="30" autocomplete="off" enterkeyhint="done">
         <span class="count" data-for="upload-name" data-max="30"></span>
       </label>
       <!-- 등록할 게 많아 보이지 않게 선택 항목은 접어 둔다 -->
       <details id="upload-more">
         <summary>더 적기 (선택): 힌트, 이야기</summary>
         <label>힌트
-          <input id="upload-hint" type="text" maxlength="100" autocomplete="off">
+          <input id="upload-hint" type="text" maxlength="100" autocomplete="off" enterkeyhint="done">
           <span class="count" data-for="upload-hint" data-max="100"></span>
         </label>
         <label>이야기 (찾은 사람에게만 보여요)
