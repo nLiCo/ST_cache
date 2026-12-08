@@ -38,6 +38,15 @@ export function initUpload() {
   fileInput.addEventListener("change", onPhoto);
   form.addEventListener("submit", onSubmit);
   form.addEventListener("input", renderCounts);
+  // 한 줄 입력 칸(이름, 힌트)에서 엔터를 누르면 브라우저가 양식을 바로 제출한다.
+  // 힌트·이야기를 더 적으려던 사람이 실수로 등록하지 않게, 엔터는 키보드만 닫고
+  // 등록은 등록하기 버튼으로만 한다. 한글 조합 중인 엔터는 글자 확정이라 건드리지 않는다.
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing || e.keyCode === 229) return;
+    if (!(e.target instanceof HTMLInputElement) || e.target.type !== "text") return;
+    e.preventDefault();
+    e.target.blur();
+  });
   gate.addEventListener("click", (e) => {
     if (e.target.closest('[data-action="login"]')) signIn();
     if (e.target.closest('[data-action="nickname"]')) openNicknameDialog();
